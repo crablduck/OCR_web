@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  ocr-server:
+    build: .
+    container_name: zhpt-ocr-server
+    ports:
+      - "35003:35003"
+    volumes:
+      # 挂载文件存储目录
+      - ./WebAnnexFile:/app/WebAnnexFile
+      - ./DataBackupFile:/app/DataBackupFile
+      - ./TemporaryFile:/app/TemporaryFile
+    environment:
+      # OCR 配置
+      - OCR_USE_GPU=true
+      - OCR_LANG=ch
+      - OCR_USE_ANGLE_CLS=true
+      # 服务配置
+      - SERVER_PORT=35003
+      - SERVER_HOST=0.0.0.0
+      - LOG_LEVEL=INFO
+    # GPU 支持
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:35003/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# CPU 版本使用以下配置:
+# services:
+#   ocr-server:
+#     build: .
+#     ports:
+#       - "35003:35003"
+#     volumes:
+#       - ./WebAnnexFile:/app/WebAnnexFile
+#     environment:
+#       - OCR_USE_GPU=false
+#     restart: unless-stopped
