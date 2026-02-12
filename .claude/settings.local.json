@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(nvidia-smi:*)",
+      "Bash(paddleocr ocr:*)",
+      "Bash(findstr:*)",
+      "WebSearch",
+      "Bash(set:*)",
+      "Bash(dir:*)",
+      "Bash(C:\\\\Users\\\\Administrator\\\\.conda\\\\envs\\\\ocr\\\\python.exe:*)",
+      "Bash(powershell:*)",
+      "Bash(nvcc:*)",
+      "Bash(pip show:*)",
+      "Bash(timeout:*)",
+      "Bash(curl:*)"
+    ]
+  }
+}
